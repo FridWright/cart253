@@ -93,6 +93,20 @@ function draw() {
     drawGuests();
     // Draw table call function
     drawTable();
+
+    // Handle the opening blink sequence
+    if (introPhase === "blinking") {
+        let elapsed = millis() - introStartTime;
+
+        if (elapsed >= INTRO_DURATION_MS) {
+            // Blinking finished = reveal all neutral faces
+            introPhase = "awake";
+            facesVisible = true;
+        } else {
+            drawBlinkEyelids(elapsed);
+            drawIntroText(elapsed);
+        }
+    }
 }
 
 /**

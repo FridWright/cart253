@@ -17,6 +17,8 @@ let facesVisible = false;
 let smileAndPlatesVisible = false;
 let awakeStartTime = 0;
 const SMILE_PLATES_DELAY_MS = 2000; // 2 seconds after waking up
+let smilePlatesStartTime = 0;
+const WELCOME_TO_QUESTION_DELAY_MS = 2000; // 2 seconds after smiles & plates appear
 
 const BLINK_CYCLE_MS = 1100; // How long one full open/close blink takes
 const NUM_BLINKS = 2;

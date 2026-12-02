@@ -432,6 +432,41 @@ function drawDinnerPlates(backY, frontY, backHalfW, frontHalfW) {
 }
 
 /**
+ * Draws the 5 objects on the table w/ perspective scaling
+ */
+function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
+    push();
+    rectMode(CENTER);
+    ellipseMode(CENTER);
+
+    // 5 positions arranged down/across the center of the table (t = depth 0 back -> 1 front, xOff = -1 left -> 1 right)
+    let slots = [
+        { t: 0.22, xOff: 0.0 },   // Object 1 (far center)
+        { t: 0.40, xOff: -0.26 }, // Object 2 (mid-left)
+        { t: 0.40, xOff: 0.26 },  // Object 3 (mid-right)
+        { t: 0.62, xOff: -0.22 }, // Object 4 (front-left)
+        { t: 0.62, xOff: 0.22 }   // Object 5 (front-right)
+    ];
+
+    for (let i = 0; i < slots.length; i++) {
+        let s = slots[i];
+        let y = lerp(backY + 24, frontY - 48, s.t);
+        let halfW = lerp(backHalfW, frontHalfW, s.t);
+        let x = width / 2 + halfW * s.xOff;
+        let objScale = lerp(0.55, 1.15, s.t);
+
+        // Placeholder shape for each of the 5 dinner objects
+        stroke("#241D17");
+        strokeWeight(1.5);
+        fill("#8C2D2D");
+        ellipse(x, y, 36 * objScale, 18 * objScale);
+
+    }
+
+    pop();
+}
+
+/**
 - Draws top and bottom eyelids closing and opening over NUM_BLINKS cycles
  */
 function drawBlinkEyelids(elapsed) {

@@ -10,6 +10,14 @@
 
 let guests = [];
 
+let introPhase = "blinking"; // "blinking" -> "awake"
+let introStartTime = 0;
+let facesVisible = false;
+
+const BLINK_CYCLE_MS = 420; // How long one full close-and-open blink takes
+const NUM_BLINKS = 2;
+const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 250;
+
 /**
  * DESCRIBE SETUP
  */
@@ -192,7 +200,7 @@ function drawTable() {
 
     // 2. Tabletop surface (from user's perspective)
     fill('#4D3825');
-    stroke(150, 100, 52);
+    stroke('#241D17');
     strokeWeight(2);
     quad(
         width / 2 - backHalfW, backY,

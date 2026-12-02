@@ -283,10 +283,10 @@ function drawTable() {
 
         // Helper for perspective width & foreshortened height at depth t (0 = back, 1 = front)
         function drawPlateAt(t, xOffsetFactor) {
-            let y = lerp(backY + 18, frontY - 22, t);
+            let y = lerp(backY + 20, frontY - 34, t);
             let halfW = lerp(backHalfW, frontHalfW, t);
             let x = width / 2 + halfW * xOffsetFactor;
-            let plateW = lerp(16, 48, t);
+            let plateW = lerp(28, 96, t);
             let plateH = plateW * 0.42; // Foreshortened for table perspective
             ellipse(x, y, plateW, plateH);
         }

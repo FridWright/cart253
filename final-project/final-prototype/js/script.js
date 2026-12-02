@@ -29,14 +29,14 @@ function initGuests() {
 
     guests = [];
 
-    // 1. Far-end figure (opposite the viewer)
-    let farScale = 0.72;
-    let farW = 90 * farScale;
-    let farH = 265 * farScale;
+    // 1. Far-end figure (centered at back edge)
+    let farScale = 0.65;
+    let farW = 86 * farScale;
+    let farH = 195 * farScale;
     guests.push({
         name: "Guest 5",
         x: width / 2,
-        y: backY - farH * 0.44,
+        y: backY - farH * 0.42,
         w: farW,
         h: farH,
         expression: "neutral"
@@ -48,15 +48,15 @@ function initGuests() {
         let t = sidePositions[i];
         let y = lerp(backY, frontY, t);
         let halfW = lerp(backHalfW, frontHalfW, t);
-        let figScale = lerp(0.82, 1.25, t);
-        let figW = 92 * figScale;
-        let figH = 285 * figScale;
+        let figScale = lerp(0.75, 1.12, t);
+        let figW = 88 * figScale;
+        let figH = 215 * figScale;
 
         // Left side figure
         guests.push({
-            name: `Guest ${i * 2 + 1}`,
+            name: "Guest " + (i * 2 + 1),
             x: width / 2 - halfW - figW * 0.35,
-            y: y - figH * 0.32,
+            y: y - figH * 0.25,
             w: figW,
             h: figH,
             expression: "neutral"
@@ -64,9 +64,9 @@ function initGuests() {
 
         // Right side figure
         guests.push({
-            name: `Guest ${i * 2 + 2}`,
+            name: "Guest " + (i * 2 + 2),
             x: width / 2 + halfW + figW * 0.35,
-            y: y - figH * 0.32,
+            y: y - figH * 0.25,
             w: figW,
             h: figH,
             expression: "neutral"
@@ -103,29 +103,38 @@ function drawSingleFigure(guest) {
     let cx = guest.x;
     let topY = guest.y - guest.h / 2;
     let botY = guest.y + guest.h / 2;
-    let bodyW = guest.w * 0.82;
-    let topCornerRadius = bodyW * 0.48;
+    let bodyW = guest.w * 0.8;
+    let peakHeight = guest.h * 0.16; // top point
 
-    // 1. Seamless solid black figure column with a rounded top
+    // 1. Solid black figure 
     fill(0);
     noStroke();
+
+    // Pointed top whose base is the width of the body column
+    triangle(
+        cx - bodyW / 2, topY + peakHeight,
+        cx + bodyW / 2, topY + peakHeight,
+        cx, topY
+    );
+
+    // Body column that starts right at the triangle base
     rectMode(CORNER);
     rect(
         cx - bodyW / 2,
-        topY,
+        topY + peakHeight,
         bodyW,
-        botY - topY,
-        topCornerRadius,
-        topCornerRadius,
+        botY - (topY + peakHeight),
+        0,
+        0,
         6,
         6
     );
 
     // 2. White facial features
-    let faceY = topY + guest.h * 0.16;
+    let faceY = topY + peakHeight + guest.h * 0.08;
     let eyeOffsetX = bodyW * 0.2;
     let eyeW = bodyW * 0.16;
-    let eyeH = guest.h * 0.055;
+    let eyeH = guest.h * 0.065;
 
     stroke(255);
     strokeWeight(max(1.5, guest.w * 0.025));
@@ -139,11 +148,12 @@ function drawSingleFigure(guest) {
         // Flat horizontal mouth bar
         noFill();
         rectMode(CENTER);
-        rect(cx, faceY + guest.h * 0.065, bodyW * 0.32, guest.h * 0.018, 1);
+        rect(cx, faceY + guest.h * 0.08, bodyW * 0.32, guest.h * 0.02, 1);
     }
 
     pop();
 }
+
 
 /**
  * DRAW DINNER TABLE

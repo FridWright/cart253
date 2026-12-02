@@ -177,7 +177,7 @@ function drawTable() {
 
     // 1. Table legs & shadow
     noStroke();
-    fill(0, 0, 0, 25);
+    fill('0, 0, 0, 25');
     quad(
         width / 2 - frontHalfW + 30, frontY + 25,
         width / 2 + frontHalfW - 30, frontY + 25,
@@ -186,12 +186,12 @@ function drawTable() {
     );
 
     // Front left and right legs
-    fill(145, 95, 50);
+    fill('#4D3825');
     rect(width / 2 - frontHalfW + 45, frontY + 25, 36, height - frontY);
     rect(width / 2 + frontHalfW - 81, frontY + 25, 36, height - frontY);
 
     // 2. Tabletop surface (from user's perspective)
-    fill(205, 148, 90);
+    fill('#4D3825');
     stroke(150, 100, 52);
     strokeWeight(2);
     quad(
@@ -203,7 +203,7 @@ function drawTable() {
 
     // 3. Wood planks definition (tabletop)
     /// Reference for lerp() from https://p5js.org/reference/p5/lerp/
-    stroke(185, 130, 75);
+    stroke('#241D17');
     strokeWeight(2);
     let planks = 8;
     for (let i = 1; i < planks; i++) {
@@ -214,9 +214,9 @@ function drawTable() {
 
     // 4. Front table lip & apron (closest to viewer)
     noStroke();
-    fill(175, 120, 68);
+    fill('#241D17');
     rect(width / 2 - frontHalfW, frontY, frontHalfW * 2, 16, 3);
 
-    fill(150, 98, 52);
+    fill('#241D17');
     rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
 }

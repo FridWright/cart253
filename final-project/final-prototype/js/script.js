@@ -131,10 +131,52 @@ function drawPulsingBackground() {
 }
 
 /**
+ * Draws the EXIT sign in the upper-right inner ring.
+ * Starts red and becomes green once gameCompleted is true.
+ */
+function drawExitSign() {
+    push();
+
+    // Smooth transition from red (0) to green (1) when completed
+    let target = gameCompleted ? 1 : 0;
+    exitGreenProgress = lerp(exitGreenProgress, target, 0.08);
+
+    let signX = width - 54;
+    let signY = 42;
+    let signW = 64;
+    let signH = 28;
+
+    let redFill = color("#4A1212");
+    let greenFill = color("#124722");
+    let redText = color("#FF2E2E");
+    let greenText = color("#38E06B");
+
+    let bgCol = lerpColor(redFill, greenFill, exitGreenProgress);
+    let txtCol = lerpColor(redText, greenText, exitGreenProgress);
+
+    rectMode(CENTER);
+    stroke(txtCol);
+    strokeWeight(1.5);
+    fill(bgCol);
+    rect(signX, signY, signW, signH, 3);
+
+    noStroke();
+    fill(txtCol);
+    textAlign(CENTER, CENTER);
+    textFont("sans-serif");
+    textSize(14);
+    textStyle(BOLD);
+    text("EXIT", signX, signY + 0.5);
+
+    pop();
+}
+
+/**
 - DESCRIBE DRAW
  */
 function draw() {
     drawPulsingBackground();
+    drawExitSign();
 
     // Draw figures
     drawGuests();

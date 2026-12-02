@@ -293,8 +293,8 @@ function drawSingleFigure(guest) {
         ellipse(cx - eyeOffsetX, faceY, eyeW, eyeH);
         ellipse(cx + eyeOffsetX, faceY, eyeW, eyeH);
 
-        // Mouth: flat bar first, then wide grin
-        if (smileAndPlatesVisible) {
+        // Mouth: flat bar first, wide grin with plates, then back to neutral when dinner objects appear
+        if (smileAndPlatesVisible && !objectsOnTableVisible) {
             let mouthY = faceY + guest.h * 0.062;
             let mouthHalfW = halfW * 0.56;
             let mouthH = guest.h * 0.06;
@@ -304,7 +304,6 @@ function drawSingleFigure(guest) {
             strokeWeight(max(1.5, guest.w * 0.022));
             noFill();
 
-            // Curved lower mouth without closing across the top
             beginShape();
             let arcSteps = 12;
             for (let i = 0; i <= arcSteps; i++) {

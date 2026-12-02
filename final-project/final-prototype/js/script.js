@@ -224,7 +224,7 @@ function drawSingleFigure(guest) {
     push();
     let cx = guest.x;
     let topY = guest.y - guest.h / 2;
-    let botY = guest.y + guest.h / 2;
+    let botY = height;// Extend to bottom of canvas
     let bodyW = guest.w * 0.8;
     let halfW = bodyW / 2;
 

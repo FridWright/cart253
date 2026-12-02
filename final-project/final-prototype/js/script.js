@@ -74,8 +74,6 @@ function initGuests() {
     }
 }
 
-
-
 /**
  * DESCRIBE DRAW
  */
@@ -86,7 +84,6 @@ function draw() {
     drawGuests();
     // Draw table call function
     drawTable();
-
 }
 
 /**
@@ -106,26 +103,29 @@ function drawSingleFigure(guest) {
     let cx = guest.x;
     let topY = guest.y - guest.h / 2;
     let botY = guest.y + guest.h / 2;
+    let bodyW = guest.w * 0.82;
+    let topCornerRadius = bodyW * 0.48;
 
-    // 1. Solid black figure body (hooded/pointed top and body)
+    // 1. Seamless solid black figure column with a rounded top
     fill(0);
     noStroke();
-
-    // Rounded head/hood dome
-    ellipse(cx, topY + guest.h * 0.14, guest.w * 0.72, guest.h * 0.24);
-
-    // Slightly wider rounded upper shoulders
-    ellipse(cx, topY + guest.h * 0.28, guest.w * 0.84, guest.h * 0.22);
-
-    // Tall body column down to the base
-    rectMode(CORNERS);
-    rect(cx - guest.w * 0.42, topY + guest.h * 0.28, cx + guest.w * 0.42, botY, 8);
+    rectMode(CORNER);
+    rect(
+        cx - bodyW / 2,
+        topY,
+        bodyW,
+        botY - topY,
+        topCornerRadius,
+        topCornerRadius,
+        6,
+        6
+    );
 
     // 2. White facial features
-    let faceY = topY + guest.h * 0.18;
-    let eyeOffsetX = guest.w * 0.17;
-    let eyeW = guest.w * 0.14;
-    let eyeH = guest.h * 0.06;
+    let faceY = topY + guest.h * 0.16;
+    let eyeOffsetX = bodyW * 0.2;
+    let eyeW = bodyW * 0.16;
+    let eyeH = guest.h * 0.055;
 
     stroke(255);
     strokeWeight(max(1.5, guest.w * 0.025));
@@ -139,12 +139,11 @@ function drawSingleFigure(guest) {
         // Flat horizontal mouth bar
         noFill();
         rectMode(CENTER);
-        rect(cx, faceY + guest.h * 0.07, guest.w * 0.28, guest.h * 0.02, 1);
+        rect(cx, faceY + guest.h * 0.065, bodyW * 0.32, guest.h * 0.018, 1);
     }
 
     pop();
 }
-
 
 /**
  * DRAW DINNER TABLE

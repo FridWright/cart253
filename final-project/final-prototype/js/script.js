@@ -103,15 +103,21 @@ function draw() {
         let elapsed = millis() - introStartTime;
 
         if (elapsed >= INTRO_DURATION_MS) {
-            // Blinking finished = reveal all neutral faces
+            // Blinking finished -> reveal all neutral faces
             introPhase = "awake";
             facesVisible = true;
+            awakeStartTime = millis();
         } else {
             drawBlinkEyelids(elapsed);
             drawIntroText(elapsed);
         }
+    } else if (introPhase === "awake" && !smileAndPlatesVisible) {
+        if (millis() - awakeStartTime >= SMILE_PLATES_DELAY_MS) {
+            smileAndPlatesVisible = true;
+        }
     }
 }
+
 
 /**
  * DRAW GUESTS
@@ -184,10 +190,22 @@ function drawSingleFigure(guest) {
             ellipse(cx - eyeOffsetX, faceY, eyeW, eyeH);
             ellipse(cx + eyeOffsetX, faceY, eyeW, eyeH);
 
-            // Flat horizontal mouth bar
+            // Mouth: flat bar first, then smile 
             noFill();
-            rectMode(CENTER);
-            rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
+            if (smileAndPlatesVisible) {
+                arc(
+                    cx,
+                    faceY + guest.h * 0.065,
+                    halfW * 0.68,
+                    guest.h * 0.055,
+                    0.15,
+                    PI - 0.15,
+                    OPEN
+                );
+            } else {
+                rectMode(CENTER);
+                rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
+            }
         }
 
         pop();
@@ -247,6 +265,43 @@ function drawTable() {
 
     fill('#241D17');
     rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
+
+
+    /**
+     * Draws empty circular dinner plates for guests + viewer
+     */
+    function drawDinnerPlates(backY, frontY, backHalfW, frontHalfW) {
+        push();
+        ellipseMode(CENTER);
+        stroke('#241D17');
+        strokeWeight(1.5);
+        fill('#EDE6D6'); // Off-white
+
+        // Helper for perspective width & foreshortened height at depth t (0 = back, 1 = front)
+        function drawPlateAt(t, xOffsetFactor) {
+            let y = lerp(backY + 18, frontY - 22, t);
+            let halfW = lerp(backHalfW, frontHalfW, t);
+            let x = width / 2 + halfW * xOffsetFactor;
+            let plateW = lerp(16, 48, t);
+            let plateH = plateW * 0.42; // Foreshortened for table perspective
+            ellipse(x, y, plateW, plateH);
+        }
+
+        // Far-end guest plate (Guest 5)
+        drawPlateAt(0.08, 0);
+
+        // Side guests' plates (matching sidePositions [0.35, 0.72])
+        let sideT = [0.35, 0.72];
+        for (let i = 0; i < sideT.length; i++) {
+            drawPlateAt(sideT[i], -0.68); // Left guest plate
+            drawPlateAt(sideT[i], 0.68);  // Right guest plate
+        }
+
+        // Viewer's plate near the front of the table
+        drawPlateAt(0.95, 0);
+
+        pop();
+    }
 }
 
 

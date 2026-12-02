@@ -191,8 +191,8 @@ function drawSingleFigure(guest) {
         // Mouth: flat bar first, then wide grin
         if (smileAndPlatesVisible) {
             let mouthY = faceY + guest.h * 0.062;
-            let mouthHalfW = halfW * 0.82;
-            let mouthH = guest.h * 0.075;
+            let mouthHalfW = halfW * 0.56;
+            let mouthH = guest.h * 0.06;
 
             push();
             stroke(255);
@@ -299,10 +299,10 @@ function drawDinnerPlates(backY, frontY, backHalfW, frontHalfW) {
 
     // Helper for perspective width & foreshortened height at depth t (0 = back, 1 = front)
     function drawPlateAt(t, xOffsetFactor) {
-        let y = lerp(backY + 20, frontY - 34, t);
+        let y = lerp(backY + 20, frontY - 38, t);
         let halfW = lerp(backHalfW, frontHalfW, t);
         let x = width / 2 + halfW * xOffsetFactor;
-        let plateW = lerp(28, 96, t);
+        let plateW = lerp(36, 124, t);
         let plateH = plateW * 0.42; // Foreshortened for table perspective
         ellipse(x, y, plateW, plateH);
     }

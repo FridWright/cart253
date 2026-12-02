@@ -107,29 +107,25 @@ function drawSingleFigure(guest) {
     let topY = guest.y - guest.h / 2;
     let botY = guest.y + guest.h / 2;
 
-    // 1. Solid black figure body (hooded/pointed top + body)
+    // 1. Solid black figure body (hooded/pointed top and body)
     fill(0);
     noStroke();
 
-    // Pointed top / hood peak
-    triangle(
-        cx - guest.w * 0.36, topY + guest.h * 0.28,
-        cx + guest.w * 0.36, topY + guest.h * 0.28,
-        cx, topY
-    );
+    // Rounded head/hood dome
+    ellipse(cx, topY + guest.h * 0.14, guest.w * 0.72, guest.h * 0.24);
 
-    // Rounded upper shoulders/head area
-    ellipse(cx, topY + guest.h * 0.34, guest.w * 0.78, guest.h * 0.34);
+    // Slightly wider rounded upper shoulders
+    ellipse(cx, topY + guest.h * 0.28, guest.w * 0.84, guest.h * 0.22);
 
-    // Main body column down to the base
+    // Tall body column down to the base
     rectMode(CORNERS);
-    rect(cx - guest.w * 0.41, topY + guest.h * 0.34, cx + guest.w * 0.41, botY, 6);
+    rect(cx - guest.w * 0.42, topY + guest.h * 0.28, cx + guest.w * 0.42, botY, 8);
 
     // 2. White facial features
-    let faceY = topY + guest.h * 0.32;
+    let faceY = topY + guest.h * 0.18;
     let eyeOffsetX = guest.w * 0.17;
     let eyeW = guest.w * 0.14;
-    let eyeH = guest.h * 0.09;
+    let eyeH = guest.h * 0.06;
 
     stroke(255);
     strokeWeight(max(1.5, guest.w * 0.025));
@@ -143,7 +139,7 @@ function drawSingleFigure(guest) {
         // Flat horizontal mouth bar
         noFill();
         rectMode(CENTER);
-        rect(cx, faceY + guest.h * 0.11, guest.w * 0.28, guest.h * 0.03, 1);
+        rect(cx, faceY + guest.h * 0.07, guest.w * 0.28, guest.h * 0.02, 1);
     }
 
     pop();

@@ -188,59 +188,106 @@ function drawSingleFigure(guest) {
 
         pop();
     }
+}
 
+/**
+ * DRAW DINNER TABLE
+ */
+function drawTable() {
+    let backY = 260;      // Far end of the table
+    let frontY = 660;     // Near edge of the table
+    let backHalfW = 75;   // Half-width at the far end
+    let frontHalfW = 280; // Half-width at the front edge
 
-    /**
-     * DRAW DINNER TABLE
-     */
-    function drawTable() {
-        let backY = 260;      // Far end of the table
-        let frontY = 660;     // Near edge of the table
-        let backHalfW = 75;   // Half-width at the far end
-        let frontHalfW = 280; // Half-width at the front edge
+    // 1. Table legs & shadow
+    noStroke();
+    fill(0, 0, 0, 25);
+    quad(
+        width / 2 - frontHalfW + 30, frontY + 25,
+        width / 2 + frontHalfW - 30, frontY + 25,
+        width / 2 + frontHalfW - 10, height,
+        width / 2 - frontHalfW + 10, height
+    );
 
-        // 1. Table legs & shadow
-        noStroke();
-        fill(0, 0, 0, 25);
-        quad(
-            width / 2 - frontHalfW + 30, frontY + 25,
-            width / 2 + frontHalfW - 30, frontY + 25,
-            width / 2 + frontHalfW - 10, height,
-            width / 2 - frontHalfW + 10, height
-        );
+    // Front left and right legs
+    fill('#4D3825');
+    rect(width / 2 - frontHalfW + 45, frontY + 25, 36, height - frontY);
+    rect(width / 2 + frontHalfW - 81, frontY + 25, 36, height - frontY);
 
-        // Front left and right legs
-        fill('#4D3825');
-        rect(width / 2 - frontHalfW + 45, frontY + 25, 36, height - frontY);
-        rect(width / 2 + frontHalfW - 81, frontY + 25, 36, height - frontY);
+    // 2. Tabletop surface (from user's perspective)
+    fill('#4D3825');
+    stroke('#241D17');
+    strokeWeight(2);
+    quad(
+        width / 2 - backHalfW, backY,
+        width / 2 + backHalfW, backY,
+        width / 2 + frontHalfW, frontY,
+        width / 2 - frontHalfW, frontY
+    );
 
-        // 2. Tabletop surface (from user's perspective)
-        fill('#4D3825');
-        stroke('#241D17');
-        strokeWeight(2);
-        quad(
-            width / 2 - backHalfW, backY,
-            width / 2 + backHalfW, backY,
-            width / 2 + frontHalfW, frontY,
-            width / 2 - frontHalfW, frontY
-        );
-
-        // 3. Wood planks definition (tabletop)
-        /// Reference for lerp() from https://p5js.org/reference/p5/lerp/
-        stroke('#241D17');
-        strokeWeight(2);
-        let planks = 8;
-        for (let i = 1; i < planks; i++) {
-            let topX = lerp(width / 2 - backHalfW, width / 2 + backHalfW, i / planks);
-            let botX = lerp(width / 2 - frontHalfW, width / 2 + frontHalfW, i / planks);
-            line(topX, backY, botX, frontY);
-        }
-
-        // 4. Front table lip & apron (closest to viewer)
-        noStroke();
-        fill('#382A1E');
-        rect(width / 2 - frontHalfW, frontY, frontHalfW * 2, 16, 3);
-
-        fill('#241D17');
-        rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
+    // 3. Wood planks definition (tabletop)
+    /// Reference for lerp() from https://p5js.org/reference/p5/lerp/
+    stroke('#241D17');
+    strokeWeight(2);
+    let planks = 8;
+    for (let i = 1; i < planks; i++) {
+        let topX = lerp(width / 2 - backHalfW, width / 2 + backHalfW, i / planks);
+        let botX = lerp(width / 2 - frontHalfW, width / 2 + frontHalfW, i / planks);
+        line(topX, backY, botX, frontY);
     }
+
+    // 4. Front table lip & apron (closest to viewer)
+    noStroke();
+    fill('#382A1E');
+    rect(width / 2 - frontHalfW, frontY, frontHalfW * 2, 16, 3);
+
+    fill('#241D17');
+    rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
+}
+
+
+/**
+ * Draws top and bottom eyelids closing and opening over NUM_BLINKS cycles
+ */
+function drawBlinkEyelids(elapsed) {
+    let totalBlinkTime = BLINK_CYCLE_MS * NUM_BLINKS;
+    if (elapsed > totalBlinkTime) return;
+
+    // 0 -> 1 progress through the current blink cycle
+    let cycleProgress = (elapsed % BLINK_CYCLE_MS) / BLINK_CYCLE_MS;
+    // Smooth 0 (open) -> 1 (closed) -> 0 (open) wave
+    let lidAmount = Math.sin(Math.PI * cycleProgress);
+
+    push();
+    noStroke();
+    fill(0);
+    rectMode(CORNER);
+
+    let lidHeight = (height * 0.52) * lidAmount;
+    rect(0, 0, width, lidHeight);               // Top eyelid
+    rect(0, height - lidHeight, width, lidHeight); // Bottom eyelid
+    pop();
+}
+
+/**
+ * Text "where am i...?" onto the center of the screen during the intro
+ */
+function drawIntroText(elapsed) {
+    // Pop-in animation over the first 220ms
+    let popT = constrain(elapsed / 220, 0, 1);
+    let easeOut = 1 - Math.pow(1 - popT, 3);
+
+    push();
+    textAlign(CENTER, CENTER);
+    textSize(lerp(22, 32, easeOut));
+
+    // Subtle dark backdrop box so text pops cleanly against beige & black
+    noStroke();
+    fill(20, 15, 10, 170 * easeOut);
+    rectMode(CENTER);
+    rect(width / 2, height * 0.44, 240, 50, 10);
+
+    fill(255, 250, 240, 255 * easeOut);
+    text("where am i...?", width / 2, height * 0.44);
+    pop();
+}

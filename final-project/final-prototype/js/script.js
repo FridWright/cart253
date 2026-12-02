@@ -20,6 +20,9 @@ const SMILE_PLATES_DELAY_MS = 2000; // 2 seconds after waking up
 let smilePlatesStartTime = 0;
 const WELCOME_TO_QUESTION_DELAY_MS = 2000; // 2 seconds after smiles & plates appear
 
+let objectsOnTableVisible = false;
+const QUESTION_TO_OBJECTS_DELAY_MS = 2200; // Time after "what are we having?" before the 5 objects appear
+
 const BLINK_CYCLE_MS = 1100; // How long one full open/close blink takes
 const NUM_BLINKS = 2;
 const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 350;

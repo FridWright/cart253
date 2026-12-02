@@ -24,6 +24,9 @@ const BLINK_CYCLE_MS = 1100; // How long one full open/close blink takes
 const NUM_BLINKS = 2;
 const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 350;
 
+let gameCompleted = false;
+let exitGreenProgress = 0; // Smoothly ramps 0 -> 1 once gameCompleted is true
+
 /**
 - DESCRIBE SETUP
  */

@@ -363,6 +363,7 @@ function drawIntroText(elapsed) {
     let easeOut = 1 - Math.pow(1 - popT, 3);
 
     push();
+    textFont("Courier New");
     textAlign(CENTER, CENTER);
     textSize(lerp(22, 32, easeOut));
 
@@ -374,5 +375,37 @@ function drawIntroText(elapsed) {
 
     fill(255, 250, 240, 255 * easeOut);
     text("where am i...?", width / 2, height * 0.44);
+    pop();
+}
+
+/**
+ * Shows "welcome to the dinner party", then "what are we having?"
+ */
+function drawPostSmileText(sinceSmilePlates) {
+    let showSecondLine = sinceSmilePlates >= WELCOME_TO_QUESTION_DELAY_MS;
+    let lineElapsed = showSecondLine
+        ? sinceSmilePlates - WELCOME_TO_QUESTION_DELAY_MS
+        : sinceSmilePlates;
+    let message = showSecondLine
+        ? "what are we having?"
+        : "welcome to the dinner party";
+
+    let popT = constrain(lineElapsed / 260, 0, 1);
+    let easeOut = 1 - Math.pow(1 - popT, 3);
+    let boxW = showSecondLine ? 310 : 390;
+
+    push();
+    textFont("Courier New");
+    stroke('red');
+    textAlign(CENTER, CENTER);
+    textSize(lerp(20, 28, easeOut));
+
+    noStroke();
+    fill(20, 15, 10, 175 * easeOut);
+    rectMode(CENTER);
+    rect(width / 2, height * 0.14, boxW, 48, 10);
+
+    fill(255, 250, 240, 255 * easeOut);
+    text(message, width / 2, height * 0.14);
     pop();
 }

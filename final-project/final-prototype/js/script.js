@@ -206,10 +206,17 @@ function draw() {
     }
 
     if (smileAndPlatesVisible) {
-        drawPostSmileText(millis() - smilePlatesStartTime);
+        let sinceSmilePlates = millis() - smilePlatesStartTime;
+
+        if (!objectsOnTableVisible && sinceSmilePlates >= WELCOME_TO_QUESTION_DELAY_MS + QUESTION_TO_OBJECTS_DELAY_MS) {
+            objectsOnTableVisible = true;
+        }
+
+        if (!objectsOnTableVisible) {
+            drawPostSmileText(sinceSmilePlates);
+        }
     }
 }
-
 
 /**
 - DRAW GUESTS

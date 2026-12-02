@@ -116,9 +116,15 @@ function draw() {
     } else if (introPhase === "awake" && !smileAndPlatesVisible) {
         if (millis() - awakeStartTime >= SMILE_PLATES_DELAY_MS) {
             smileAndPlatesVisible = true;
+            smilePlatesStartTime = millis();
         }
     }
+
+    if (smileAndPlatesVisible) {
+        drawPostSmileText(millis() - smilePlatesStartTime);
+    }
 }
+
 
 /**
 - DRAW GUESTS

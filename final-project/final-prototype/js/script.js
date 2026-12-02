@@ -90,10 +90,48 @@ function initGuests() {
 }
 
 /**
+ * DRAWS PULSING CONCENTRIC CIRCLES
+ * from the upper-right corner, darker on outer rings and lighter toward the center.
+ */
+function drawPulsingBackground() {
+    push();
+    noStroke();
+    ellipseMode(CENTER);
+
+    let originX = width - 25;
+    let originY = 25;
+    let ringCount = 14;
+    let maxRadius = dist(originX, originY, 0, height) * 1.15;
+    let ringSpacing = maxRadius / ringCount;
+
+    // Subtle pulse wave expanding outward over time
+    let pulseSpeed = 0.001;
+    let pulsePhase = (millis() * pulseSpeed) % 1;
+
+    let outerColor = color("black"); // Darker outer ring
+    let innerColor = color("white"); // Lighter center ring
+
+    // Draw from outermost (largest) to innermost (smallest)
+    for (let i = ringCount; i >= 1; i--) {
+        let animatedIndex = i + pulsePhase;
+        let radius = animatedIndex * ringSpacing;
+
+        // Normalize 0 (innermost) -> 1 (outermost)
+        let t = constrain(animatedIndex / ringCount, 0, 1);
+        let ringColor = lerpColor(innerColor, outerColor, t);
+
+        fill(ringColor);
+        ellipse(originX, originY, radius * 2, radius * 2);
+    }
+
+    pop();
+}
+
+/**
 - DESCRIBE DRAW
  */
 function draw() {
-    background("beige");
+    drawPulsingBackground();
 
     // Draw figures
     drawGuests();
@@ -371,7 +409,7 @@ function drawIntroText(elapsed) {
     noStroke();
     fill(20, 15, 10, 170 * easeOut);
     rectMode(CENTER);
-    rect(width / 2, height * 0.44, 240, 50, 10);
+    rect(width / 2, height * 0.44, 240, 50);
 
     fill(255, 250, 240, 255 * easeOut);
     text("where am i...?", width / 2, height * 0.44);
@@ -403,7 +441,7 @@ function drawPostSmileText(sinceSmilePlates) {
     noStroke();
     fill(20, 15, 10, 175 * easeOut);
     rectMode(CENTER);
-    rect(width / 2, height * 0.14, boxW, 48, 10);
+    rect(width / 2, height * 0.14, boxW, 48);
 
     fill(255, 250, 240, 255 * easeOut);
     text(message, width / 2, height * 0.14);

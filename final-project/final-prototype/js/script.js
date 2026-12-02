@@ -177,7 +177,7 @@ function drawTable() {
 
     // 1. Table legs & shadow
     noStroke();
-    fill('0, 0, 0, 25');
+    fill(0, 0, 0, 25);
     quad(
         width / 2 - frontHalfW + 30, frontY + 25,
         width / 2 + frontHalfW - 30, frontY + 25,
@@ -214,7 +214,7 @@ function drawTable() {
 
     // 4. Front table lip & apron (closest to viewer)
     noStroke();
-    fill('#241D17');
+    fill('#382A1E');
     rect(width / 2 - frontHalfW, frontY, frontHalfW * 2, 16, 3);
 
     fill('#241D17');

@@ -14,9 +14,13 @@ let introPhase = "blinking"; // "blinking" -> "awake"
 let introStartTime = 0;
 let facesVisible = false;
 
-const BLINK_CYCLE_MS = 420; // How long one full close-and-open blink takes
+let smileAndPlatesVisible = false;
+let awakeStartTime = 0;
+const SMILE_PLATES_DELAY_MS = 2000; // 2 seconds after waking up
+
+const BLINK_CYCLE_MS = 1100; // How long one full open/close blink takes
 const NUM_BLINKS = 2;
-const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 250;
+const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 350;
 
 /**
  * DESCRIBE SETUP

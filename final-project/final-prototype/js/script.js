@@ -365,7 +365,7 @@ function drawIntroText(elapsed) {
     push();
     textFont("Courier New");
     textAlign(CENTER, CENTER);
-    textSize(lerp(22, 32, easeOut));
+    textSize(lerp(15, 22, easeOut));
 
     // Subtle dark backdrop box so text pops cleanly against beige & black
     noStroke();
@@ -398,7 +398,7 @@ function drawPostSmileText(sinceSmilePlates) {
     textFont("Courier New");
     stroke('red');
     textAlign(CENTER, CENTER);
-    textSize(lerp(20, 28, easeOut));
+    textSize(lerp(15, 22, easeOut));
 
     noStroke();
     fill(20, 15, 10, 175 * easeOut);

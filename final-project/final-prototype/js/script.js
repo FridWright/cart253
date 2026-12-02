@@ -257,6 +257,10 @@ function drawTable() {
         let botX = lerp(width / 2 - frontHalfW, width / 2 + frontHalfW, i / planks);
         line(topX, backY, botX, frontY);
     }
+    // Draw dinner plates
+    if (smileAndPlatesVisible) {
+        drawDinnerPlates(backY, frontY, backHalfW, frontHalfW);
+    }
 
     // 4. Front table lip & apron (closest to viewer)
     noStroke();

@@ -224,7 +224,7 @@ function drawSingleFigure(guest) {
     push();
     let cx = guest.x;
     let topY = guest.y - guest.h / 2;
-    let botY = height;// Extend to bottom of canvas
+    let botY = height;
     let bodyW = guest.w * 0.8;
     let halfW = bodyW / 2;
 
@@ -232,21 +232,26 @@ function drawSingleFigure(guest) {
     let curveStartY = topY + guest.h * 0.28;
     let peakY = topY;
 
-    fill(0);
     noStroke();
-
-    // 1. Straight body column
     rectMode(CORNER);
-    rect(cx - halfW, curveStartY, bodyW, botY - curveStartY, 0, 0, 4, 4);
+
+    // 1. Smooth gradient body column: solid black at top -> transparent at bottom
+    if (botY > curveStartY) {
+        let grad = drawingContext.createLinearGradient(cx, curveStartY, cx, botY);
+        grad.addColorStop(0, "rgba(0, 0, 0, 1)");
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        drawingContext.fillStyle = grad;
+        rect(cx - halfW, curveStartY, bodyW, botY - curveStartY, 0, 0, 4, 4);
+    }
 
     // 2. Smoothly curved peak rising directly from the column edges
+    fill(0);
     let steps = 16;
     beginShape();
     // Bottom-left anchored on the column edge
     vertex(cx - halfW, curveStartY + 1);
     for (let i = 1; i < steps; i++) {
         let t = i / steps; // 0 at base of curve -> 1 at peak
-        // Smooth inward curve
         let xOffset = halfW * Math.pow(1 - t, 1.45);
         let y = lerp(curveStartY, peakY, t);
         vertex(cx - xOffset, y);
@@ -289,7 +294,7 @@ function drawSingleFigure(guest) {
             strokeWeight(max(1.5, guest.w * 0.022));
             noFill();
 
-            // Big curved lower mouth without closing across the top
+            // Curved lower mouth without closing across the top
             beginShape();
             let arcSteps = 12;
             for (let i = 0; i <= arcSteps; i++) {

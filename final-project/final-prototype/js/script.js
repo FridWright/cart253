@@ -1,5 +1,5 @@
 /**
- * Final Project: Prototype
+ * Final Project: The Dinner Party
  * Fridrikka Wright
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
@@ -378,6 +378,10 @@ function drawTable() {
     // Draw dinner plates
     if (smileAndPlatesVisible) {
         drawDinnerPlates(backY, frontY, backHalfW, frontHalfW);
+    }
+    // Draw the 5 dinner objects once they appear
+    if (objectsOnTableVisible) {
+        drawTableObjects(backY, frontY, backHalfW, frontHalfW);
     }
 
     // 4. Front table lip & apron (closest to viewer)

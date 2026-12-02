@@ -8,7 +8,7 @@
 
 ## Deliverables
 
-### 1. Prototype One - [view here](https://fridwright.github.io/cart253/)
+### 1. Prototype One - [view here](https://fridwright.github.io/cart253/final-project/final-prototype)
 
 <img src=".png">
 

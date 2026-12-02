@@ -30,13 +30,13 @@ function initGuests() {
     guests = [];
 
     // 1. Far-end figure (centered at back edge)
-    let farScale = 0.65;
+    let farScale = 0.72;
     let farW = 86 * farScale;
-    let farH = 195 * farScale;
+    let farH = 235 * farScale;
     guests.push({
         name: "Guest 5",
         x: width / 2,
-        y: backY - farH * 0.42,
+        y: backY - farH * 0.44,
         w: farW,
         h: farH,
         expression: "neutral"
@@ -48,15 +48,15 @@ function initGuests() {
         let t = sidePositions[i];
         let y = lerp(backY, frontY, t);
         let halfW = lerp(backHalfW, frontHalfW, t);
-        let figScale = lerp(0.75, 1.12, t);
+        let figScale = lerp(0.8, 1.18, t);
         let figW = 88 * figScale;
-        let figH = 215 * figScale;
+        let figH = 250 * figScale;
 
         // Left side figure
         guests.push({
             name: "Guest " + (i * 2 + 1),
             x: width / 2 - halfW - figW * 0.35,
-            y: y - figH * 0.25,
+            y: y - figH * 0.28,
             w: figW,
             h: figH,
             expression: "neutral"
@@ -66,7 +66,7 @@ function initGuests() {
         guests.push({
             name: "Guest " + (i * 2 + 2),
             x: width / 2 + halfW + figW * 0.35,
-            y: y - figH * 0.25,
+            y: y - figH * 0.28,
             w: figW,
             h: figH,
             expression: "neutral"
@@ -104,37 +104,48 @@ function drawSingleFigure(guest) {
     let topY = guest.y - guest.h / 2;
     let botY = guest.y + guest.h / 2;
     let bodyW = guest.w * 0.8;
-    let peakHeight = guest.h * 0.16; // top point
+    let halfW = bodyW / 2;
 
-    // 1. Solid black figure 
+    // Where the straight body column ends and the smooth curve to the peak begins
+    let curveStartY = topY + guest.h * 0.28;
+    let peakY = topY;
+
     fill(0);
     noStroke();
 
-    // Pointed top whose base is the width of the body column
-    triangle(
-        cx - bodyW / 2, topY + peakHeight,
-        cx + bodyW / 2, topY + peakHeight,
-        cx, topY
-    );
-
-    // Body column that starts right at the triangle base
+    // 1. Straight body column
     rectMode(CORNER);
-    rect(
-        cx - bodyW / 2,
-        topY + peakHeight,
-        bodyW,
-        botY - (topY + peakHeight),
-        0,
-        0,
-        6,
-        6
-    );
+    rect(cx - halfW, curveStartY, bodyW, botY - curveStartY, 0, 0, 4, 4);
 
-    // 2. White facial features
-    let faceY = topY + peakHeight + guest.h * 0.08;
-    let eyeOffsetX = bodyW * 0.2;
-    let eyeW = bodyW * 0.16;
-    let eyeH = guest.h * 0.065;
+    // 2. Smoothly curved peak rising directly from the column edges
+    let steps = 16;
+    beginShape();
+    // Bottom-left anchored on the column edge
+    vertex(cx - halfW, curveStartY + 1);
+    for (let i = 1; i < steps; i++) {
+        let t = i / steps; // 0 at base of curve -> 1 at peak
+        // Smooth inward curve
+        let xOffset = halfW * Math.pow(1 - t, 1.45);
+        let y = lerp(curveStartY, peakY, t);
+        vertex(cx - xOffset, y);
+    }
+    // Top point
+    vertex(cx, peakY);
+    // Right side curving symmetrically back down to the right column edge
+    for (let i = steps - 1; i > 0; i--) {
+        let t = i / steps;
+        let xOffset = halfW * Math.pow(1 - t, 1.45);
+        let y = lerp(curveStartY, peakY, t);
+        vertex(cx + xOffset, y);
+    }
+    vertex(cx + halfW, curveStartY + 1);
+    endShape(CLOSE);
+
+    // 3. White facial features
+    let faceY = topY + guest.h * 0.34;
+    let eyeOffsetX = halfW * 0.44;
+    let eyeW = halfW * 0.36;
+    let eyeH = guest.h * 0.055;
 
     stroke(255);
     strokeWeight(max(1.5, guest.w * 0.025));
@@ -148,7 +159,7 @@ function drawSingleFigure(guest) {
         // Flat horizontal mouth bar
         noFill();
         rectMode(CENTER);
-        rect(cx, faceY + guest.h * 0.08, bodyW * 0.32, guest.h * 0.02, 1);
+        rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
     }
 
     pop();

@@ -23,7 +23,7 @@ const NUM_BLINKS = 2;
 const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 350;
 
 /**
- * DESCRIBE SETUP
+- DESCRIBE SETUP
  */
 function setup() {
     createCanvas(600, 800);
@@ -32,7 +32,7 @@ function setup() {
 }
 
 /**
- * Initialize the 5 figures around the table (2 left, 2 right, 1 far end)
+- Initialize the 5 figures around the table (2 left, 2 right, 1 far end)
  */
 function initGuests() {
     let backY = 260;
@@ -88,7 +88,7 @@ function initGuests() {
 }
 
 /**
- * DESCRIBE DRAW
+- DESCRIBE DRAW
  */
 function draw() {
     background("beige");
@@ -118,9 +118,8 @@ function draw() {
     }
 }
 
-
 /**
- * DRAW GUESTS
+- DRAW GUESTS
  */
 function drawGuests() {
     for (let i = 0; i < guests.length; i++) {
@@ -129,7 +128,7 @@ function drawGuests() {
 }
 
 /**
- * DRAW SINGLE FIGURE
+- DRAW SINGLE FIGURE
  */
 function drawSingleFigure(guest) {
     push();
@@ -185,37 +184,51 @@ function drawSingleFigure(guest) {
         strokeWeight(max(1.5, guest.w * 0.025));
         fill(255);
 
-        if (guest.expression === "neutral") {
-            // Two white eyes
-            ellipse(cx - eyeOffsetX, faceY, eyeW, eyeH);
-            ellipse(cx + eyeOffsetX, faceY, eyeW, eyeH);
+        // Two white eyes
+        ellipse(cx - eyeOffsetX, faceY, eyeW, eyeH);
+        ellipse(cx + eyeOffsetX, faceY, eyeW, eyeH);
 
-            // Mouth: flat bar first, then smile 
+        // Mouth: flat bar first, then wide grin
+        if (smileAndPlatesVisible) {
+            let mouthY = faceY + guest.h * 0.062;
+            let mouthHalfW = halfW * 0.82;
+            let mouthH = guest.h * 0.075;
+
+            push();
+            stroke(255);
+            strokeWeight(max(1.5, guest.w * 0.022));
             noFill();
-            if (smileAndPlatesVisible) {
-                arc(
-                    cx,
-                    faceY + guest.h * 0.065,
-                    halfW * 0.68,
-                    guest.h * 0.055,
-                    0.15,
-                    PI - 0.15,
-                    OPEN
-                );
-            } else {
-                rectMode(CENTER);
-                rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
-            }
-        }
 
-        pop();
+            // Big curved lower mouth without closing across the top
+            beginShape();
+            let arcSteps = 12;
+            for (let i = 0; i <= arcSteps; i++) {
+                let angle = map(i, 0, arcSteps, 0, PI);
+                let mx = cx + Math.cos(angle) * mouthHalfW;
+                let my = mouthY + Math.sin(angle) * mouthH;
+                vertex(mx, my);
+            }
+            endShape();
+            pop();
+        } else {
+            push();
+            noFill();
+            rectMode(CENTER);
+            rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
+            pop();
+        }
     }
+
+    pop();
 }
 
 /**
- * DRAW DINNER TABLE
+- DRAW DINNER TABLE
  */
 function drawTable() {
+    push();
+    rectMode(CORNER);
+
     let backY = 260;      // Far end of the table
     let frontY = 660;     // Near edge of the table
     let backHalfW = 75;   // Half-width at the far end
@@ -257,6 +270,7 @@ function drawTable() {
         let botX = lerp(width / 2 - frontHalfW, width / 2 + frontHalfW, i / planks);
         line(topX, backY, botX, frontY);
     }
+
     // Draw dinner plates
     if (smileAndPlatesVisible) {
         drawDinnerPlates(backY, frontY, backHalfW, frontHalfW);
@@ -270,47 +284,47 @@ function drawTable() {
     fill('#241D17');
     rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
 
-
-    /**
-     * Draws empty circular dinner plates for guests + viewer
-     */
-    function drawDinnerPlates(backY, frontY, backHalfW, frontHalfW) {
-        push();
-        ellipseMode(CENTER);
-        stroke('#241D17');
-        strokeWeight(1.5);
-        fill('#EDE6D6'); // Off-white
-
-        // Helper for perspective width & foreshortened height at depth t (0 = back, 1 = front)
-        function drawPlateAt(t, xOffsetFactor) {
-            let y = lerp(backY + 20, frontY - 34, t);
-            let halfW = lerp(backHalfW, frontHalfW, t);
-            let x = width / 2 + halfW * xOffsetFactor;
-            let plateW = lerp(28, 96, t);
-            let plateH = plateW * 0.42; // Foreshortened for table perspective
-            ellipse(x, y, plateW, plateH);
-        }
-
-        // Far-end guest plate (Guest 5)
-        drawPlateAt(0.08, 0);
-
-        // Side guests' plates (matching sidePositions [0.35, 0.72])
-        let sideT = [0.35, 0.72];
-        for (let i = 0; i < sideT.length; i++) {
-            drawPlateAt(sideT[i], -0.68); // Left guest plate
-            drawPlateAt(sideT[i], 0.68);  // Right guest plate
-        }
-
-        // Viewer's plate near the front of the table
-        drawPlateAt(0.95, 0);
-
-        pop();
-    }
+    pop();
 }
 
+/**
+- Draws empty circular dinner plates for guests + viewer
+ */
+function drawDinnerPlates(backY, frontY, backHalfW, frontHalfW) {
+    push();
+    ellipseMode(CENTER);
+    stroke('#241D17');
+    strokeWeight(1.5);
+    fill('#EDE6D6'); // Off-white
+
+    // Helper for perspective width & foreshortened height at depth t (0 = back, 1 = front)
+    function drawPlateAt(t, xOffsetFactor) {
+        let y = lerp(backY + 20, frontY - 34, t);
+        let halfW = lerp(backHalfW, frontHalfW, t);
+        let x = width / 2 + halfW * xOffsetFactor;
+        let plateW = lerp(28, 96, t);
+        let plateH = plateW * 0.42; // Foreshortened for table perspective
+        ellipse(x, y, plateW, plateH);
+    }
+
+    // Far-end guest plate (Guest 5)
+    drawPlateAt(0.08, 0);
+
+    // Side guests' plates (matching sidePositions [0.35, 0.72])
+    let sideT = [0.35, 0.72];
+    for (let i = 0; i < sideT.length; i++) {
+        drawPlateAt(sideT[i], -0.68); // Left guest plate
+        drawPlateAt(sideT[i], 0.68);  // Right guest plate
+    }
+
+    // Viewer's plate near the front of the table
+    drawPlateAt(0.95, 0);
+
+    pop();
+}
 
 /**
- * Draws top and bottom eyelids closing and opening over NUM_BLINKS cycles
+- Draws top and bottom eyelids closing and opening over NUM_BLINKS cycles
  */
 function drawBlinkEyelids(elapsed) {
     let totalBlinkTime = BLINK_CYCLE_MS * NUM_BLINKS;
@@ -333,7 +347,7 @@ function drawBlinkEyelids(elapsed) {
 }
 
 /**
- * Text "where am i...?" onto the center of the screen during the intro
+- Text "where am i...?" onto the center of the screen during the intro
  */
 function drawIntroText(elapsed) {
     // Pop-in animation over the first 220ms

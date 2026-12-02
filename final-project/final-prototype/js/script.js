@@ -24,6 +24,7 @@ const INTRO_DURATION_MS = BLINK_CYCLE_MS * NUM_BLINKS + 250;
 function setup() {
     createCanvas(600, 800);
     initGuests();
+    introStartTime = millis();
 }
 
 /**

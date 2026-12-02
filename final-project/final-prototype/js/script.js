@@ -462,7 +462,6 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
         ellipse(x, y, 36 * objScale, 18 * objScale);
 
     }
-
     pop();
 }
 

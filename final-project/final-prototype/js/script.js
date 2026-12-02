@@ -151,81 +151,82 @@ function drawSingleFigure(guest) {
     endShape(CLOSE);
 
     // 3. White facial features
-    let faceY = topY + guest.h * 0.34;
-    let eyeOffsetX = halfW * 0.44;
-    let eyeW = halfW * 0.36;
-    let eyeH = guest.h * 0.055;
+    if (facesVisible && guest.expression === "neutral") {
+        let faceY = topY + guest.h * 0.34;
+        let eyeOffsetX = halfW * 0.44;
+        let eyeW = halfW * 0.36;
+        let eyeH = guest.h * 0.055;
 
-    stroke(255);
-    strokeWeight(max(1.5, guest.w * 0.025));
-    fill(255);
+        stroke(255);
+        strokeWeight(max(1.5, guest.w * 0.025));
+        fill(255);
 
-    if (guest.expression === "neutral") {
-        // Two white eyes
-        ellipse(cx - eyeOffsetX, faceY, eyeW, eyeH);
-        ellipse(cx + eyeOffsetX, faceY, eyeW, eyeH);
+        if (guest.expression === "neutral") {
+            // Two white eyes
+            ellipse(cx - eyeOffsetX, faceY, eyeW, eyeH);
+            ellipse(cx + eyeOffsetX, faceY, eyeW, eyeH);
 
-        // Flat horizontal mouth bar
-        noFill();
-        rectMode(CENTER);
-        rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
+            // Flat horizontal mouth bar
+            noFill();
+            rectMode(CENTER);
+            rect(cx, faceY + guest.h * 0.075, halfW * 0.68, guest.h * 0.018, 1);
+        }
+
+        pop();
     }
 
-    pop();
-}
 
+    /**
+     * DRAW DINNER TABLE
+     */
+    function drawTable() {
+        let backY = 260;      // Far end of the table
+        let frontY = 660;     // Near edge of the table
+        let backHalfW = 75;   // Half-width at the far end
+        let frontHalfW = 280; // Half-width at the front edge
 
-/**
- * DRAW DINNER TABLE
- */
-function drawTable() {
-    let backY = 260;      // Far end of the table
-    let frontY = 660;     // Near edge of the table
-    let backHalfW = 75;   // Half-width at the far end
-    let frontHalfW = 280; // Half-width at the front edge
+        // 1. Table legs & shadow
+        noStroke();
+        fill(0, 0, 0, 25);
+        quad(
+            width / 2 - frontHalfW + 30, frontY + 25,
+            width / 2 + frontHalfW - 30, frontY + 25,
+            width / 2 + frontHalfW - 10, height,
+            width / 2 - frontHalfW + 10, height
+        );
 
-    // 1. Table legs & shadow
-    noStroke();
-    fill(0, 0, 0, 25);
-    quad(
-        width / 2 - frontHalfW + 30, frontY + 25,
-        width / 2 + frontHalfW - 30, frontY + 25,
-        width / 2 + frontHalfW - 10, height,
-        width / 2 - frontHalfW + 10, height
-    );
+        // Front left and right legs
+        fill('#4D3825');
+        rect(width / 2 - frontHalfW + 45, frontY + 25, 36, height - frontY);
+        rect(width / 2 + frontHalfW - 81, frontY + 25, 36, height - frontY);
 
-    // Front left and right legs
-    fill('#4D3825');
-    rect(width / 2 - frontHalfW + 45, frontY + 25, 36, height - frontY);
-    rect(width / 2 + frontHalfW - 81, frontY + 25, 36, height - frontY);
+        // 2. Tabletop surface (from user's perspective)
+        fill('#4D3825');
+        stroke('#241D17');
+        strokeWeight(2);
+        quad(
+            width / 2 - backHalfW, backY,
+            width / 2 + backHalfW, backY,
+            width / 2 + frontHalfW, frontY,
+            width / 2 - frontHalfW, frontY
+        );
 
-    // 2. Tabletop surface (from user's perspective)
-    fill('#4D3825');
-    stroke('#241D17');
-    strokeWeight(2);
-    quad(
-        width / 2 - backHalfW, backY,
-        width / 2 + backHalfW, backY,
-        width / 2 + frontHalfW, frontY,
-        width / 2 - frontHalfW, frontY
-    );
+        // 3. Wood planks definition (tabletop)
+        /// Reference for lerp() from https://p5js.org/reference/p5/lerp/
+        stroke('#241D17');
+        strokeWeight(2);
+        let planks = 8;
+        for (let i = 1; i < planks; i++) {
+            let topX = lerp(width / 2 - backHalfW, width / 2 + backHalfW, i / planks);
+            let botX = lerp(width / 2 - frontHalfW, width / 2 + frontHalfW, i / planks);
+            line(topX, backY, botX, frontY);
+        }
 
-    // 3. Wood planks definition (tabletop)
-    /// Reference for lerp() from https://p5js.org/reference/p5/lerp/
-    stroke('#241D17');
-    strokeWeight(2);
-    let planks = 8;
-    for (let i = 1; i < planks; i++) {
-        let topX = lerp(width / 2 - backHalfW, width / 2 + backHalfW, i / planks);
-        let botX = lerp(width / 2 - frontHalfW, width / 2 + frontHalfW, i / planks);
-        line(topX, backY, botX, frontY);
+        // 4. Front table lip & apron (closest to viewer)
+        noStroke();
+        fill('#382A1E');
+        rect(width / 2 - frontHalfW, frontY, frontHalfW * 2, 16, 3);
+
+        fill('#241D17');
+        rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
     }
-
-    // 4. Front table lip & apron (closest to viewer)
-    noStroke();
-    fill('#382A1E');
-    rect(width / 2 - frontHalfW, frontY, frontHalfW * 2, 16, 3);
-
-    fill('#241D17');
-    rect(width / 2 - frontHalfW + 25, frontY + 16, (frontHalfW - 25) * 2, 18);
-}

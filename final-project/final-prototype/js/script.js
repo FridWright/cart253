@@ -31,7 +31,7 @@ let exitGreenProgress = 0; // Smoothly ramps 0 -> 1 once gameCompleted is true
 - DESCRIBE SETUP
  */
 function setup() {
-    createCanvas(600, 800);
+    createCanvas(700, 800);
     initGuests();
     introStartTime = millis();
 }
@@ -137,7 +137,7 @@ function drawPulsingBackground() {
 function drawExitSign() {
     push();
 
-    // Smooth transition from red (0) to green (1) when completed
+    // Transition from red (0) to green (1) when completed
     let target = gameCompleted ? 1 : 0;
     exitGreenProgress = lerp(exitGreenProgress, target, 0.08);
 
@@ -146,13 +146,12 @@ function drawExitSign() {
     let signW = 64;
     let signH = 28;
 
-    let redFill = color("#4A1212");
-    let greenFill = color("#124722");
-    let redText = color("#FF2E2E");
-    let greenText = color("#38E06B");
+    let redFill = color("#FF2E2E");
+    let greenFill = color("#38E06B");
+    let exitText = color("white");
 
     let bgCol = lerpColor(redFill, greenFill, exitGreenProgress);
-    let txtCol = lerpColor(redText, greenText, exitGreenProgress);
+    let txtCol = exitText;
 
     rectMode(CENTER);
     stroke(txtCol);

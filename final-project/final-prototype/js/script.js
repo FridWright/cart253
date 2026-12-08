@@ -468,6 +468,9 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
         } else if (i === 2) {
             // Object 3: Diamond
             drawDiamond(x, y, 30 * objScale, color("#7CE8FF"));
+        } else if (i === 3) {
+            // Object 4: Old boot
+            drawBoot(x, y, 34 * objScale, color("#2B2118"), color("#6E4B32"));
         } else {
             // Placeholder shape for the dinner objects
             stroke("#241D17");
@@ -553,6 +556,34 @@ function drawDiamond(x, y, sz, fillCol) {
         0, sz * 0.5,        // Bottom point
         -sz * 0.4, 0        // Left point
     );
+
+    pop();
+}
+
+/**
+ * OBJECT 4: Draws an old boot
+ */
+function drawBoot(x, y, sz, soleCol, leatherCol) {
+    push();
+    translate(x, y);
+    stroke("#241D17");
+    strokeWeight(1.5);
+
+    // Boot upper (shaft + extended toe)
+    fill(leatherCol);
+    beginShape();
+    vertex(-sz * 0.34, -sz * 0.45); // Top-left of shaft
+    vertex(sz * 0.06, -sz * 0.45);  // Top-right of shaft
+    vertex(sz * 0.06, sz * 0.05);   // Ankle bend
+    vertex(sz * 0.48, sz * 0.14);   // Toe tip
+    vertex(sz * 0.48, sz * 0.32);   // Bottom-front above sole
+    vertex(-sz * 0.34, sz * 0.32);  // Bottom-back above sole
+    endShape(CLOSE);
+
+    // Sole along the bottom
+    fill(soleCol);
+    rectMode(CORNER);
+    rect(-sz * 0.36, sz * 0.32, sz * 0.86, sz * 0.12, 2);
 
     pop();
 }

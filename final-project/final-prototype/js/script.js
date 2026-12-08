@@ -459,6 +459,12 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
             let appleSize = 28 * objScale;
             let appleColor = color(210, 50, 45);
             drawApple(x, y, appleSize, appleColor);
+        } else if (i === 1) {
+            // Object 2: Fish
+            let fishSize = 34 * objScale;
+            let fishBodyColor = color("#5A8CA8");
+            let fishAccentColor = color("#2D4F63");
+            drawFish(x, y, fishSize, fishBodyColor, fishAccentColor);
         } else {
             // Placeholder shape for the dinner objects
             stroke("#241D17");

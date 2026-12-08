@@ -278,7 +278,7 @@ function drawSingleFigure(guest) {
     endShape(CLOSE);
 
     // 3. White facial features
-    if (facesVisible && guest.expression === "neutral") {
+    if (facesVisible) {
         let faceY = topY + guest.h * 0.34;
         let eyeOffsetX = halfW * 0.44;
         let eyeW = halfW * 0.36;
@@ -441,7 +441,7 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
     // 5 positions arranged down/across the center of the table (t = depth 0 back -> 1 front, xOff = -1 left -> 1 right)
     let slots = [
         { t: 0.22, xOff: 0.0 },   // Object 1: Apple (far center)
-        { t: 0.40, xOff: -0.26 }, // Object 2 (mid-left)
+        { t: 0.40, xOff: -0.26 }, // Object 2: Fish  (mid-left)
         { t: 0.40, xOff: 0.26 },  // Object 3 (mid-right)
         { t: 0.62, xOff: -0.22 }, // Object 4 (front-left)
         { t: 0.62, xOff: 0.22 }   // Object 5 (front-right)
@@ -461,10 +461,13 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
             drawApple(x, y, appleSize, appleColor);
         } else if (i === 1) {
             // Object 2: Fish
-            let fishSize = 34 * objScale;
-            let fishBodyColor = color("#5A8CA8");
-            let fishAccentColor = color("#2D4F63");
+            let fishSize = 40 * objScale;
+            let fishBodyColor = color("#7FB3D5");
+            let fishAccentColor = color("#2E5A78");
             drawFish(x, y, fishSize, fishBodyColor, fishAccentColor);
+        } else if (i === 2) {
+            // Object 3: Diamond
+            drawDiamond(x, y, 30 * objScale, color("#7CE8FF"));
         } else {
             // Placeholder shape for the dinner objects
             stroke("#241D17");
@@ -530,6 +533,26 @@ function drawFish(x, y, sz, bodyCol, accentCol) {
     ellipse(sz * 0.24, -sz * 0.08, sz * 0.16, sz * 0.16);
     fill(20);
     ellipse(sz * 0.26, -sz * 0.08, sz * 0.07, sz * 0.07);
+
+    pop();
+}
+
+/**
+ * OBJECT 3: Diamond gem
+ */
+function drawDiamond(x, y, sz, fillCol) {
+    push();
+    translate(x, y);
+    stroke("#241D17");
+    strokeWeight(1.5);
+    fill(fillCol);
+
+    quad(
+        0, -sz * 0.5,      // Top point
+        sz * 0.4, 0,        // Right point
+        0, sz * 0.5,        // Bottom point
+        -sz * 0.4, 0        // Left point
+    );
 
     pop();
 }

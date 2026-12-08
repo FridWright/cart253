@@ -440,7 +440,7 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
 
     // 5 positions arranged down/across the center of the table (t = depth 0 back -> 1 front, xOff = -1 left -> 1 right)
     let slots = [
-        { t: 0.22, xOff: 0.0 },   // Object 1 (far center)
+        { t: 0.22, xOff: 0.0 },   // Object 1: Apple (far center)
         { t: 0.40, xOff: -0.26 }, // Object 2 (mid-left)
         { t: 0.40, xOff: 0.26 },  // Object 3 (mid-right)
         { t: 0.62, xOff: -0.22 }, // Object 4 (front-left)
@@ -454,12 +454,18 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
         let x = width / 2 + halfW * s.xOff;
         let objScale = lerp(0.55, 1.15, s.t);
 
-        // Placeholder shape for each of the 5 dinner objects
-        stroke("#241D17");
-        strokeWeight(1.5);
-        fill("#8C2D2D");
-        ellipse(x, y, 36 * objScale, 18 * objScale);
-
+        if (i === 0) {
+            // Object 1: Apple
+            let appleSize = 28 * objScale;
+            let appleColor = color(210, 50, 45);
+            drawApple(x, y, appleSize, appleColor);
+        } else {
+            // Placeholder shape for the dinner objects
+            stroke("#241D17");
+            strokeWeight(1.5);
+            fill("#8C2D2D");
+            ellipse(x, y, 36 * objScale, 18 * objScale);
+        }
     }
     pop();
 }

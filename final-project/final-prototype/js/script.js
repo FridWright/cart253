@@ -465,6 +465,33 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
 }
 
 /**
+ * OBJECT 1: Draws an apple
+ * // Apple drawing reference taken from my Prototypting - Arrays prototype
+ */
+function drawApple(x, y, size, col) {
+    push();
+    translate(x, y);
+
+    // Stem
+    stroke(80, 55, 35);
+    strokeWeight(max(1.5, size * 0.075));
+    line(0, -size / 2, 2, -size / 2 - size * 0.22);
+
+    // Leaf
+    noStroke();
+    fill(85, 140, 60);
+    ellipse(size * 0.15, -size / 2 - size * 0.15, size * 0.23, size * 0.11);
+
+    // Apple body
+    fill(col);
+    noStroke();
+    ellipse(-size * 0.2, 0, size * 0.8, size);
+    ellipse(size * 0.2, 0, size * 0.8, size);
+
+    pop();
+}
+
+/**
 - Draws top and bottom eyelids closing and opening over NUM_BLINKS cycles
  */
 function drawBlinkEyelids(elapsed) {

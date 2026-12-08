@@ -472,7 +472,7 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
 
 /**
  * OBJECT 1: Draws an apple
- * // Apple drawing reference taken from my Prototypting - Arrays prototype
+ * // Apple drawing reference taken from my Prototypting - Arrays prototype (Apples)
  */
 function drawApple(x, y, size, col) {
     push();
@@ -493,6 +493,37 @@ function drawApple(x, y, size, col) {
     noStroke();
     ellipse(-size * 0.2, 0, size * 0.8, size);
     ellipse(size * 0.2, 0, size * 0.8, size);
+
+    pop();
+}
+
+/**
+ * OBJECT 2: Draws a fish
+ * // Fish drawing reference taken from my Prototyping - Functions project (Aquarium)
+ */
+function drawFish(x, y, sz, bodyCol, accentCol) {
+    push();
+    translate(x, y);
+    noStroke();
+
+    // 1. Tail Fin (Accent Color)
+    fill(accentCol);
+    triangle(-sz * 0.35, 0, -sz * 0.8, -sz * 0.4, -sz * 0.65, 0);
+    triangle(-sz * 0.35, 0, -sz * 0.65, 0, -sz * 0.8, sz * 0.4);
+
+    // 2. Main Body (Primary Color)
+    fill(bodyCol);
+    ellipse(0, 0, sz, sz * 0.85);
+
+    // 3. Face Accent
+    fill(accentCol);
+    arc(sz * 0.18, 0, sz * 0.48, sz * 0.65, -HALF_PI, HALF_PI);
+
+    // 4. Eye
+    fill(255);
+    ellipse(sz * 0.24, -sz * 0.08, sz * 0.16, sz * 0.16);
+    fill(20);
+    ellipse(sz * 0.26, -sz * 0.08, sz * 0.07, sz * 0.07);
 
     pop();
 }

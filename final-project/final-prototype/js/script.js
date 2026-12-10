@@ -589,6 +589,38 @@ function drawBoot(x, y, sz, soleCol, leatherCol) {
 }
 
 /**
+ * OBJECT 5: Draws a CD
+ */
+function drawCD(x, y, sz, discCol, ringCol) {
+    push();
+    translate(x, y);
+    ellipseMode(CENTER);
+
+    let w = sz * 1.15;
+    let h = sz * 0.52; // Match table perspective
+
+    // Outer CD disc
+    stroke("#241D17");
+    strokeWeight(1.5);
+    fill(discCol);
+    ellipse(0, 0, w, h);
+
+    // Inner ring
+    noFill();
+    stroke(ringCol);
+    strokeWeight(max(1.2, sz * 0.06));
+    ellipse(0, 0, w * 0.62, h * 0.62);
+
+    // Center hole
+    fill("#4D3825");
+    stroke("#241D17");
+    strokeWeight(1.2);
+    ellipse(0, 0, w * 0.16, h * 0.16);
+
+    pop();
+}
+
+/**
 - Draws top and bottom eyelids closing and opening over NUM_BLINKS cycles
  */
 function drawBlinkEyelids(elapsed) {

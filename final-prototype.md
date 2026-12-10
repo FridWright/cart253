@@ -1,5 +1,5 @@
 # **Final Project: Prototype** 
-> ## by *Frid Wright* 00/00/2026
+> ## by *Frid Wright* 09/12/2026
 
 ## Objectives
 1. Demonstrating your mastery of the diverse technical concepts and skills learned over the course of the semester
@@ -8,9 +8,9 @@
 
 ## Deliverables
 
-### 1. Prototype One - [view here](https://fridwright.github.io/cart253/final-project/final-prototype)
+### 1. Final Prototype - The Dinner Party [view here](https://fridwright.github.io/cart253/final-project/final-prototype)
 
-<img src=".png">
+<img src="cart253/final-project/final-prototype/assets/images/dinner.png">
 
 
 

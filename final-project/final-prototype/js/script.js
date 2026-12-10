@@ -472,11 +472,8 @@ function drawTableObjects(backY, frontY, backHalfW, frontHalfW) {
             // Object 4: Old boot
             drawBoot(x, y, 34 * objScale, color("#2B2118"), color("#6E4B32"));
         } else {
-            // Placeholder shape for the dinner objects
-            stroke("#241D17");
-            strokeWeight(1.5);
-            fill("#8C2D2D");
-            ellipse(x, y, 36 * objScale, 18 * objScale);
+            // Object 5: CD
+            drawCD(x, y, 34 * objScale, color("#DCE6F2"), color("#95E1D3"));
         }
     }
     pop();

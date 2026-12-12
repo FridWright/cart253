@@ -6,18 +6,13 @@ Fridrikka Wright
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+* The Dinner Party: You, the user, comes to in a strange environment. There are 5 guests who inform you that you are at their dinner party. You don't want to be there. You will be presented with a feast of 5 random objects that you will have to serve to the guests before you can access the exit in the upper right corner, the pinnacle of the worm-hole. However, each guest has certain dietary preferences that you must figure out through trial and error, by associating the riddles they give you with what object they desire. Get it wrong too many times, the worm-hole exit closes and you fail the simulation. Get it right and serve all 5 guests the proper object, you will be rewarded with the key to the exit and complete the simulation. Good luck!
 
 ## Attribution
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
-
 > - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+
 
 ## License
-
-This bit could include the license you want to apply to your work. For example:
 
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.

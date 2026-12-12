@@ -70,8 +70,26 @@ My first prototype is *Night Adaptation*, a piece exploring how our eyes adjust 
 
 My third prototype is *The Resort*, which is a 4x6 grid of 24 minimalist human figures, storing individual properties like coordinates, scales, and randomized color attributes directly inside object literal arrays alongside palette arrays for yoga mats, floaties, and towels. Event handling via keyPressed() spacebar shows the user five distinct resort environments they can cycle through.
 
-8. ### <u>Eighth Journal Entry </u> *18/11/2026*
-This is a journal entry to reflect on Week 1's progress of the Final Project Prototype. 
+8. ### <u>Eighth Journal Entry </u> *27/11/2026*
+This is a journal entry to reflect on Week 1's progress of the Final Project Prototype - The Dinner Party. 
 
-8. ### <u>Ninth Journal Entry </u> *00/11/2026*
-This is a journal entry to reflect on Week 2's progress of the Final Project Prototype.  
+Coming into this project, I wanted to push past my past prototypes and create an atmosphere that felt eerie, theatrical, and immediately immersive—drawing inspiration from both uncanny dinner scenes in psychological thrillers and the experience of being trapped at a social event you maybe don't want to be at (see: dinner with the in-laws stereotype), while learning how pacing can build an atmosphere before the user even clicks anything. I used prior code from my "Stereo Rings" prototype assignment to create a dynamic backdrop for The Dinner Party.
+
+ I started building the Dinner Party prototype around a millis()-driven sequence so the opening feels unhurried and disorienting rather than instant. I set up global state flags and timestamps (introPhase, introStartTime, BLINK_CYCLE_MS, NUM_BLINKS, INTRO_DURATION_MS) to drive two opening blinks with top and bottom eyelids easing via Math.sin(Math.PI * cycleProgress) alongside the "where am i...?" prompt. For the room itself, I layered a pulsing concentric ring backdrop radiating from the upper-right corner using lerpColor() and placed an "EXIT" sign there driven by gameCompleted and exitGreenProgress (lerp(exitGreenProgress, target, 0.08)). Around a perspective-foreshortened wooden table with plank lines (lerp()) and a front lip/apron, initGuests() populates a guests array of five silhouettes—one at the far end and two on each side—scaling their width, height, and seat positions across depth so the perspective feels grounded.
+
+9. ### <u>Ninth Journal Entry </u> *02/12/2026*
+This is a journal entry to reflect on Week 2's progress of the Final Project Prototype - The Dinner Party.  
+
+This week taught me a lot about patience with visual problem-solving—realizing that getting an unsettling, ghostly silhouette to look effortless on screen meant rethinking my first instinct when simple shapes left visible seams... reworking the ghostly guests to trial and error. 
+
+Once the opening blink finishes, facesVisible flips true so the five figures show white eyes and flat neutral mouths, followed after SMILE_PLATES_DELAY_MS by smileAndPlatesVisible bringing in open curved grins, dinner plates around the table (including the player's spot at the front), and the "welcome to the dinner party" and "what are we having?" text boxes. Refining the figures took a few passes: first stretching each body column all the way down to height (botY = height) so they extend past the table edge, then trying stacked horizontal strips for transparency before noticing that semi-transparent rect() strips left faint horizontal seams and didn't preserve the curved peak. Switching the column to drawingContext.createLinearGradient from solid black at the top to transparent at the bottom—paired with a beginShape() curved peak and keeping facesVisible independent of guest.expression === "neutral"—gave me a seamless silhouette fade and reliable faces.
+
+10. ### <u>Tenth Journal Entry </u> *08/12/2026*
+This is a journal entry to reflect on Week 3's progress of the Final Project Prototype - The Dinner Party.  
+
+When it came time to populate the table, I pulled a couple of shapes from earlier sketches and paired them with new ones, leaning into an odd, mismatched mix of objects to make the scene feel a little stranger. The drawings of an apple and a fish specifically were handy.
+
+After "what are we having?" sits on screen for QUESTION_TO_OBJECTS_DELAY_MS, I added objectsOnTableVisible so all five items appear simultaneously on the table while the question prompt clears and every figure's mouth drops back to the neutral bar. Inside drawTableObjects(), I mapped five perspective slots (t for depth and xOff across the table width) using lerp() so each object scales naturally with table depth, then built modular helper functions for each item: an apple (drawApple) with stem, leaf, and two-lobed body; a fish (drawFish) with tail fin, body, face accent, and eye; a simple four-point diamond (drawDiamond); an old boot (drawBoot) with shaft, toe, and sole; and a foreshortened CD (drawCD) with outer disc, inner ring, and center hole. With all five objects rendered in place, the scene is ready for drag-and-drop interaction and reactive shifts in background colour, expressions, and the exit sign.
+
+11. ### <u>Eleventh Journal Entry </u> *08/12/2026*
+This is a journal entry to reflect on the final progress for the Final Project Prototype - The Dinner Party.  

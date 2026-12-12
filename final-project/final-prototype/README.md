@@ -1,8 +1,8 @@
-# TITLE OF PROJECT
+# Final Project Prototype - The Dinner Party
 
-AUTHOR NAME
+Fridrikka Wright
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://fridwright.github.io/cart253/final-project/final-prototype)
 
 ## Description
 

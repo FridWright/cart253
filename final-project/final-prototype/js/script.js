@@ -2,7 +2,7 @@
  * Final Project: The Dinner Party
  * Fridrikka Wright
  * 
- * The Dinner Party: You, the user, comes to in a strange environment. There are 5 guests who inform you that you are at their dinner party. 
+ * The Dinner Party: You, the user, come to in a strange environment. There are 5 guests who inform you that you are at their dinner party. 
  * You don't want to be there. You will be presented with a feast of 5 random objects that you will have to serve to the guests before
  * you can access the exit in the upper right corner, the pinnacle of the worm-hole. However, each guest has certain dietary preferences that 
  * you must figure out through trial and error, by associating the riddles they give you with what object they desire. Get it wrong too many times,
